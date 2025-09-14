@@ -2,6 +2,8 @@
   "pluginAlias": "Homebridge Cloud Switch",
   "pluginType": "platform",
   "singular": true,
+  "headerDisplay": "Homebridge plugin for integrating Cloud Switch Hub run on Particle Photon.",
+  "footerDisplay": "For help please see the [README](https://github.com/jasompi/homebridge-plugin-cloud-switch#readme).",
   "schema": {
     "type": "object",
     "properties": {
@@ -9,26 +11,54 @@
         "title": "Name",
         "type": "string",
         "required": true,
-        "default": "Cloud Switch"
+        "default": "Cloud Switch",
+        "description": "The name that will appear in your HomeKit app"
       },
       "accessToken": {
         "title": "Particle Cloud Access Token",
         "type": "string",
         "required": true,
-        "placeholder": "Input access token for particle.io account"
+        "placeholder": "Input access token for particle.io account",
+        "description": "Access token for your Particle.io account to communicate with the Cloud Switch device"
       },
       "deviceId": {
         "title": "Cloud Switch Hub device ID",
         "type": "string",
         "required": true,
-        "placeholder": "Input the device ID for Cloud Switch"
+        "placeholder": "Input the device ID for Cloud Switch",
+        "description": "The unique device ID of your Cloud Switch Hub from your Particle.io console"
       },
       "excludedSwitches": {
         "title": "Switches excluded",
         "type": "string",
         "required": false,
-        "placeholder": "Comma separated list of switch indexes excluded"
+        "placeholder": "Comma separated list of switch indexes excluded",
+        "description": "Optional: Comma-separated list of switch indexes to exclude from HomeKit (e.g., '0,2,5')"
       }
     }
-  }
+  },
+  "layout": [
+    {
+      "type": "fieldset",
+      "title": "Cloud Switch Configuration",
+      "description": "Enter your Particle.io credentials and device information",
+      "expandable": true,
+      "expanded": true,
+      "items": [
+        "name",
+        "accessToken",
+        "deviceId"
+      ]
+    },
+    {
+      "type": "fieldset", 
+      "title": "Advanced Settings",
+      "description": "Optional configuration settings",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        "excludedSwitches"
+      ]
+    }
+  ]
 }
